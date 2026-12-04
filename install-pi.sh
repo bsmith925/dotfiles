@@ -34,7 +34,7 @@ fi
 # ── 2. install the pi binary ─────────────────────────────────────────────────
 if ! command -v npm >/dev/null 2>&1; then
   echo "error: npm not found. Run ./install.sh first, which sets up Node" >&2
-  echo "       (Linux: pinned LTS; macOS: Homebrew)." >&2
+  echo "       (Linux/Intel macOS: pinned LTS; Apple Silicon: Homebrew)." >&2
   exit 1
 fi
 if command -v pi >/dev/null 2>&1; then

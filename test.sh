@@ -4,6 +4,9 @@ set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PASS=0; FAIL=0
+# install.sh puts user-scoped tools (and, on Intel macOS, nvim + tmux) here,
+# but the shell that runs the tests may not have sourced the new PATH yet.
+export PATH="$HOME/.local/bin:$HOME/.local/go/bin:$HOME/.cargo/bin:$PATH"
 
 pass() { echo "  ✓ $1"; (( PASS++ )) || true; }
 fail() { echo "  ✗ $1" >&2; (( FAIL++ )) || true; }
@@ -76,7 +79,6 @@ fi
 # a newer glibc than the host provides). Tools that are legitimately absent — the
 # lean profile, or an unsupported system — are skipped, not failed.
 echo "tools"
-export PATH="$HOME/.local/bin:$HOME/.local/go/bin:$HOME/.cargo/bin:$PATH"
 check_runs() {   # <name> <cmd> [args...]
   local name="$1"; shift
   if ! command -v "$1" &>/dev/null; then
@@ -97,7 +99,7 @@ check_runs "node"        node --version
 check_runs "fzf"         fzf --version
 check_runs "rg"          rg --version
 check_runs "fdfind"      fdfind --version   # Debian/Ubuntu name
-check_runs "fd"          fd --version       # Homebrew name
+check_runs "fd"          fd --version       # Arch/macOS name
 check_runs "ghostty"     ghostty --version
 
 # ── summary ──────────────────────────────────────────────────────────────────

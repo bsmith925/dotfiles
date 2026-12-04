@@ -16,7 +16,7 @@ macOS (Apple Silicon and Intel).
 | `pi/`             | pi coding agent config -> `~/.pi/agent`                    |
 | `install.sh`      | Full install: tools + symlinks + shell wiring             |
 | `install-lean.sh` | Lean profile for constrained machines (VPS, containers)   |
-| `Brewfile`        | macOS packages `install.sh` installs via Homebrew          |
+| `Brewfile`        | Apple Silicon packages `install.sh` installs via Homebrew  |
 | `install-font.sh` | Standalone JetBrainsMono Nerd Font installer (Linux/macOS) |
 | `install-pi.sh`   | Standalone pi coding agent setup (Linux/macOS)             |
 | `test.sh`         | Smoke tests run after an install                           |
@@ -42,9 +42,14 @@ re-running only changes what is missing or out of date.
 - **Linux:** apt (Debian/Ubuntu) or pacman (Arch) packages plus pinned release
   binaries. Language toolchains and CLIs install under `~/.local` (no sudo);
   system packages and ghostty use sudo.
-- **macOS:** needs [Homebrew](https://brew.sh) first. Tools and the font come
-  from the `Brewfile` and ghostty from its cask. Existing packages are never
-  upgraded; run `brew upgrade` for that.
+- **macOS, Apple Silicon:** needs [Homebrew](https://brew.sh) first. Tools and
+  the font come from the `Brewfile` and ghostty from its cask. Existing
+  packages are never upgraded; run `brew upgrade` for that.
+- **macOS, Intel:** needs the Xcode Command Line Tools (`xcode-select
+  --install`). Homebrew publishes no Intel bottles for recent macOS, so
+  `brew install` would compile everything from source (hours). Instead every
+  tool, tmux/ripgrep/fd included, is a pinned release binary under `~/.local`,
+  as on Linux. Homebrew is only used, if present, for the ghostty cask.
 
 When it finishes:
 
@@ -62,7 +67,7 @@ equivalent built-in `$OSTYPE`. The differences:
 
 | Where                  | Linux                                  | macOS                                      |
 | ---------------------- | -------------------------------------- | ------------------------------------------ |
-| `install.sh`           | apt/pacman + pinned binaries           | `Brewfile` + ghostty cask                  |
+| `install.sh`           | apt/pacman + pinned binaries           | Apple Silicon: `Brewfile`; Intel: pinned binaries; ghostty cask |
 | `install-lean.sh`      | supported                              | not supported (use `install.sh`)           |
 | `tmux.conf` clipboard  | `xclip` / `xsel`                       | `pbcopy`                                   |
 | `.bashrc_extra` / `.zshrc_extra` | —                            | loads Homebrew (`/opt/homebrew` or `/usr/local`) if it isn't on `PATH` |
@@ -154,8 +159,9 @@ history. Manual `/compact` still works.
 - **Neovim plugins** are pinned in `nvim/.config/nvim/lazy-lock.json`. Update
   with `:Lazy update` inside Neovim, then commit the changed lock file.
 - **Rust** is managed by rustup; run `rustup update` to bump it.
-- **macOS tools** aren't pinned: Homebrew ships current releases, so the pins
-  and Renovate cover Linux only. Upgrade with `brew upgrade`.
+- **Apple Silicon tools** aren't pinned: Homebrew ships current releases, so
+  the pins and Renovate cover Linux and Intel macOS only. Upgrade with
+  `brew upgrade`.
 - **tmux plugins** track their default branches; `prefix + U` updates them.
 
 ## Testing

@@ -70,7 +70,8 @@ jobs:
         run: bash test.sh
 
   # ── macOS ────────────────────────────────────────────────────────────────
-  # Apple Silicon (work laptop) and Intel (older laptop); installs via Homebrew.
+  # Apple Silicon (work laptop) installs via Homebrew; Intel (older laptop)
+  # installs pinned release binaries, since Homebrew has no Intel bottles.
   macos:
     name: macos-latest (arm64)
     runs-on: macos-latest
